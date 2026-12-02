@@ -218,6 +218,22 @@ body:has(#s1.active)::before{background:#f1d3e6 url(images/front_bg.jpg) center/
 #s1 .doodles .d{position:absolute;height:auto}
 #s1 h1{font-size:clamp(2rem,10.5vw,3.3rem);max-width:100%}
 html,body{overflow-x:hidden;max-width:100%}
+/* front page = the supplied design image, with tappable envelope + button */
+body:has(#s1.active)::before{display:none}
+#s1{padding:0;min-height:100dvh;display:block;position:relative;overflow:hidden}
+#s1 .fp-blur{position:fixed;inset:-30px;background:#e9c9ee url(images/front_page_small.jpg) center/cover no-repeat;filter:blur(22px);z-index:0}
+#s1 .fp{position:fixed;left:50%;top:50%;width:min(100vw,calc(100dvh*.5625));aspect-ratio:9/16;transform:translate(-50%,-50%);z-index:1;transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .8s ease}
+#s1 .fp.leaving{transform:translate(-50%,-50%) scale(1.12);opacity:0}
+#s1 .fp-img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 7%,#000 93%,transparent 100%)}
+#s1 .env-wrap{position:static;display:block;margin:0}
+#s1 .env-wrap::before{display:none}
+#s1 .hit{position:absolute;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent;outline:none}
+#s1 .hit-env{left:28%;top:20%;width:46%;height:20%;border-radius:12px}
+#s1 .hit-btn{left:22%;top:72.7%;width:56%;height:6.6%;border-radius:999px}
+#s1 .hit-btn .pulse{position:absolute;inset:0;border-radius:999px;box-shadow:0 0 0 0 rgba(150,100,200,.55);animation:fpPulse 2s ease-out infinite}
+@keyframes fpPulse{0%{box-shadow:0 0 0 0 rgba(150,100,200,.5)}70%{box-shadow:0 0 0 14px rgba(150,100,200,0)}100%{box-shadow:0 0 0 0 rgba(150,100,200,0)}}
+#s1 .hit:focus-visible{outline:2px solid #7a3d8f;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#s1 .hit-btn .pulse{animation:none}}
 </style>
 </head>
 <body>
@@ -282,10 +298,13 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <!-- 1. INTRO -->
 <section id="s1" class="active">
-  <div class="env-wrap"><img class="env" id="open" src="images/env_new.png" alt="Sealed envelope. Tap to open" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'heart-big',id:'open',textContent:'💌'}));bindOpen()"></div>
-  <h1 id="introTitle">Hey 😊</h1>
-  <p class="sub">I made something special for you.<br>Tap the envelope to open it. <span class="hrt">♡</span></p>
-  <div class="doodles" aria-hidden="true"><svg class="d" style="left:14%;top:36%;width:26px" viewBox="0 0 24 22" fill="none" stroke="#7a3d8f" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.5C5 15 2 11.5 2 7.8 2 5 4.2 3 6.8 3c2.2 0 4 1.3 5.2 3.2C13.2 4.3 15 3 17.2 3 19.8 3 22 5 22 7.8c0 3.7-3 7.2-10 12.7z"/></svg><svg class="d" style="left:80%;top:47%;width:28px" viewBox="0 0 24 22" fill="none" stroke="#7a3d8f" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.5C5 15 2 11.5 2 7.8 2 5 4.2 3 6.8 3c2.2 0 4 1.3 5.2 3.2C13.2 4.3 15 3 17.2 3 19.8 3 22 5 22 7.8c0 3.7-3 7.2-10 12.7z"/></svg><svg class="d" style="left:68%;top:31%;width:18px" viewBox="0 0 24 22" fill="none" stroke="#7a3d8f" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.5C5 15 2 11.5 2 7.8 2 5 4.2 3 6.8 3c2.2 0 4 1.3 5.2 3.2C13.2 4.3 15 3 17.2 3 19.8 3 22 5 22 7.8c0 3.7-3 7.2-10 12.7z"/></svg><svg class="d" style="left:84%;top:59%;width:20px" viewBox="0 0 24 22" fill="none" stroke="#7a3d8f" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.5C5 15 2 11.5 2 7.8 2 5 4.2 3 6.8 3c2.2 0 4 1.3 5.2 3.2C13.2 4.3 15 3 17.2 3 19.8 3 22 5 22 7.8c0 3.7-3 7.2-10 12.7z"/></svg><svg class="d" style="left:8%;top:73%;width:20px" viewBox="0 0 24 22" fill="none" stroke="#7a3d8f" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20.5C5 15 2 11.5 2 7.8 2 5 4.2 3 6.8 3c2.2 0 4 1.3 5.2 3.2C13.2 4.3 15 3 17.2 3 19.8 3 22 5 22 7.8c0 3.7-3 7.2-10 12.7z"/></svg><svg class="d" style="left:20%;top:21%;width:16px" viewBox="0 0 20 20" fill="none" stroke="#7a3d8f" stroke-width="1.3" stroke-linejoin="round"><path d="M10 1c.8 5 3.2 8.2 9 9-5.8.8-8.2 4-9 9-.8-5-3.2-8.2-9-9 5.8-.8 8.2-4 9-9z"/></svg><svg class="d" style="left:88%;top:27%;width:16px" viewBox="0 0 20 20" fill="none" stroke="#7a3d8f" stroke-width="1.3" stroke-linejoin="round"><path d="M10 1c.8 5 3.2 8.2 9 9-5.8.8-8.2 4-9 9-.8-5-3.2-8.2-9-9 5.8-.8 8.2-4 9-9z"/></svg><svg class="d" style="left:9%;top:52%;width:14px" viewBox="0 0 20 20" fill="none" stroke="#7a3d8f" stroke-width="1.3" stroke-linejoin="round"><path d="M10 1c.8 5 3.2 8.2 9 9-5.8.8-8.2 4-9 9-.8-5-3.2-8.2-9-9 5.8-.8 8.2-4 9-9z"/></svg><svg class="d" style="left:90%;top:72%;width:14px" viewBox="0 0 20 20" fill="none" stroke="#7a3d8f" stroke-width="1.3" stroke-linejoin="round"><path d="M10 1c.8 5 3.2 8.2 9 9-5.8.8-8.2 4-9 9-.8-5-3.2-8.2-9-9 5.8-.8 8.2-4 9-9z"/></svg><svg class="d" style="left:70%;top:80%;width:12px" viewBox="0 0 20 20" fill="none" stroke="#7a3d8f" stroke-width="1.3" stroke-linejoin="round"><path d="M10 1c.8 5 3.2 8.2 9 9-5.8.8-8.2 4-9 9-.8-5-3.2-8.2-9-9 5.8-.8 8.2-4 9-9z"/></svg></div>
+  <div class="fp-blur" aria-hidden="true"></div>
+  <div class="fp" id="fp">
+    <img class="fp-img" src="images/front_page.jpg" alt="Hey Rashmitha. I made something special for you. Tap the envelope to open it.">
+    <div class="env-wrap"><div class="hit hit-env" id="open" role="button" tabindex="0" aria-label="Tap the envelope to open it"></div></div>
+    <button class="hit hit-btn" id="openBtn" aria-label="Open Your Surprise"><span class="pulse"></span></button>
+  </div>
+  <h1 id="introTitle" hidden>Hey 😊</h1>
 </section>
 
 <!-- 2. BIRTHDAY POSTER -->
@@ -456,13 +475,17 @@ function isCutout(img){
 
 /* step 1 -> 2 */
 let opening=false;
-function bindOpen(){ $("open").onclick=()=>{
-  if(opening) return; opening=true;
-  if(CONFIG.song) song.play().catch(()=>{});
-  $("open").classList.add("opening"); document.querySelector(".env-wrap").classList.add("opening");
-  setTimeout(()=>burst(160),380);
-  setTimeout(()=>go(2),820);
-}; }
+function bindOpen(){
+  const go1=()=>{
+    if(opening) return; opening=true;
+    if(CONFIG.song) song.play().catch(()=>{});
+    $("fp").classList.add("leaving");
+    setTimeout(()=>burst(160),300);
+    setTimeout(()=>go(2),780);
+  };
+  $("open").onclick=go1; $("openBtn").onclick=go1;
+  $("open").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go1()}};
+}
 bindOpen();
 $("next2").onclick=()=>{ go(3); type(); };
 
@@ -500,7 +523,7 @@ function type(){
 $("next3").onclick=()=>go(4);
 
 /* back buttons */
-function resetEnvelope(){ $("open").classList.remove("opening"); document.querySelector(".env-wrap").classList.remove("opening"); opening=false; }
+function resetEnvelope(){ $("fp").classList.remove("leaving"); opening=false; }
 $("back2").onclick=()=>{ resetEnvelope(); go(1); };
 $("back3").onclick=()=>go(2);
 $("back4").onclick=()=>go(3);

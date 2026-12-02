@@ -205,11 +205,6 @@ button.btn,button.btn.ghost{background:linear-gradient(180deg,#8a4f93,#763c80);c
 .phw .cap{margin-top:12px;text-align:center;font-family:'Dancing Script','Segoe Script',cursive;font-weight:700;font-size:clamp(.92rem,4vw,1.1rem);line-height:1.2;text-wrap:balance;color:#5b2155;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .phw .ph img{object-position:50% 28%}
 .gallery{align-items:start}
-.gstage{position:relative;width:min(100%,calc((100dvh - 110px)*.5625),440px);aspect-ratio:1080/1920;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(80,40,90,.25)}
-.gbg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.gtitle{position:absolute;left:3%;top:1.2%;width:56%;margin:0;text-align:center;font-family:'Great Vibes','Dancing Script',cursive;font-weight:400;font-size:clamp(1.5rem,8.2vw,2.4rem);line-height:1.05;color:#5b2155;text-shadow:0 1px 0 rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;gap:2px}
-.gtitle .h-cam{height:1em;width:auto}
-.gcap{position:absolute;left:1.5%;top:79.2%;width:35%;text-align:center;font-family:'Dancing Script','Segoe Script',cursive;font-weight:700;font-size:clamp(.62rem,3.1vw,.95rem);line-height:1.1;color:#5b2155;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -327,8 +322,8 @@ button.btn,button.btn.ghost{background:linear-gradient(180deg,#8a4f93,#763c80);c
 
 <!-- 5. GALLERY -->
 <section id="s5">
-  <div class="gstage" id="gstage"><img class="gbg" src="images/gallery_bg.jpg" alt="Four polaroid photos of her"><h2 class="gtitle">Look how cute she is <img class="h-cam" src="images/camera.png" alt="" onerror="this.replaceWith('📸')"></h2><div class="gcap">This one is my personal favourite 😊</div></div>
-  <div class="gallery" id="gallery" style="display:none"></div>
+  <h2>Look how cute she is <img class="h-cam" src="images/camera.png" alt="" onerror="this.replaceWith('📸')"></h2>
+  <div class="gallery" id="gallery"></div>
   <div class="nav"><button class="btn ghost" id="back5">← Back</button><button class="btn" id="next5">One last thing →</button></div>
 </section>
 

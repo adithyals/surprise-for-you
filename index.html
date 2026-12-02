@@ -403,11 +403,15 @@ $("mute").onclick=()=>{ if(song.paused){song.play().catch(()=>{});$("mute").clas
 
 /* confetti */
 const cv=$("confetti"),cx=cv.getContext("2d");let parts=[],running=false;
-const COLORS=["#8e2232","#e8a5a5","#f4c9c0","#b7b78a","#d9a066","#c4495d"];
+const COLORS=["#8e2232","#e8a5a5","#f4c9c0","#b7b78a","#d9a066","#c4495d","#b983d6","#e68ac0","#f7d774","#ffffff"];
 const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener("resize",fit);
 function burst(n=180){
-  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight/2.2,vx:(Math.random()-.5)*16,vy:Math.random()*-16-4,
-    s:5+Math.random()*7,c:COLORS[Math.floor(Math.random()*COLORS.length)],r:Math.random()*6,vr:(Math.random()-.5)*.4});
+  n=Math.round(n*2.5);
+  for(let i=0;i<n;i++){const k=i%3,W=innerWidth,H=innerHeight;
+    const ox=k==0?W/2:k==1?0:W, oy=k==0?H/2.2:H*.75;
+    const vx=k==0?(Math.random()-.5)*20:(k==1?1:-1)*(4+Math.random()*10);
+    const vy=k==0?Math.random()*-18-4:Math.random()*-20-6;
+    parts.push({x:ox,y:oy,vx,vy,s:5+Math.random()*8,c:COLORS[Math.floor(Math.random()*COLORS.length)],r:Math.random()*6,vr:(Math.random()-.5)*.4})}
   if(!running){running=true;loop()}
 }
 function loop(){

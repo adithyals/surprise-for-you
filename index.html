@@ -188,7 +188,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;background:#fbe9e6 url(
 @media(max-height:560px) and (orientation:landscape){.stage2{width:min(100%,440px)}}
 /* poster v8: background image fades softly into the page colour so there is no second pink layer / seam */
 /* swapped colours: burgundy buttons, light text */
-button.btn,button.btn.ghost{background:#5b2155;color:#fff4ee;border:1px solid #431740;box-shadow:0 4px 14px rgba(67,23,64,.3)}
+/* soft glassy orchid pill buttons, like "Open Your Surprise" */
+button.btn,button.btn.ghost{background:linear-gradient(180deg,#ad7bb3,#a06ba6);color:#f8ecf8;border:2px solid rgba(255,236,250,.92);font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:600;letter-spacing:.2px;box-shadow:0 0 0 3px rgba(255,214,240,.35),0 6px 20px rgba(214,150,214,.55),inset 0 1px 8px rgba(255,255,255,.28);text-shadow:0 1px 2px rgba(90,40,100,.25)}
 .gallery .ph:only-child{aspect-ratio:1206/2140;width:min(62vw,250px);margin:0 auto}
 .gallery:has(.ph:only-child){display:flex;justify-content:center}
 .ph img{object-position:50% 22%}

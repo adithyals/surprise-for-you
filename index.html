@@ -408,11 +408,20 @@ const DPR=Math.min(devicePixelRatio||1,2);
 const fit=()=>{cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};fit();addEventListener("resize",fit);
 function addPetal(){
   const sp=Math.random()<.2, c=PCOL[Math.floor(Math.random()*PCOL.length)];
-  petals.push({sp,x:Math.random()*innerWidth,y:-20,s:sp?1.5+Math.random()*2:9+Math.random()*9,vy:sp?35+Math.random()*35:45+Math.random()*60,
+  petals.push({sp,k:Math.floor(Math.random()*17),x:Math.random()*innerWidth,y:-20,s:sp?1.5+Math.random()*2:9+Math.random()*9,vy:sp?35+Math.random()*35:45+Math.random()*60,
     sw:12+Math.random()*28,sf:.6+Math.random()*1.2,ph:Math.random()*6.28,drift:(Math.random()-.5)*30,
     r:Math.random()*6.28,vr:(Math.random()-.5)*1.4,flip:Math.random()*6.28,c0:c[0],c1:c[1],t:0})
 }
+const PET=new Image();PET.src="images/petals.png";const PR=[[0,0,96,57],[98,0,96,45],[196,0,84,96],[282,0,96,45],[380,0,54,96],[436,0,52,96],[0,98,96,49],[98,98,60,96],[160,98,96,50],[258,98,96,63],[356,98,96,44],[0,196,84,96],[86,196,56,96],[144,196,52,96],[198,196,96,52],[296,196,56,96],[354,196,96,56]];
 function drawPetal(p){
+  if(PET.complete&&PET.naturalWidth&&p.k!=null){
+    const r=PR[p.k],k=(p.s*2.1)/Math.max(r[2],r[3]),w=r[2]*k,h=r[3]*k,f=Math.abs(Math.cos(p.flip))*.65+.35;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(f,1);cx.globalAlpha=p.a;
+    cx.drawImage(PET,r[0],r[1],r[2],r[3],-w/2,-h/2,w,h);cx.restore();return
+  }
+  drawPetalVec(p)
+}
+function drawPetalVec(p){
   const w=p.s,h=p.s*1.45,f=Math.abs(Math.cos(p.flip))*.7+.3;
   cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(f,1);
   const g=cx.createLinearGradient(0,-h/2,0,h/2);g.addColorStop(0,p.c0);g.addColorStop(1,p.c1);

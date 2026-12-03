@@ -206,6 +206,7 @@ button.btn,button.btn.ghost{background:linear-gradient(180deg,#8a4f93,#763c80);c
 .phw .ph img{object-position:50% 28%}
 .gallery{align-items:start}
 body:has(#s1.active) .sp:has(use[href="#star"]){display:none}
+.letter .l1{font-size:.74em;white-space:nowrap}.letter .ch.l1{font-size:.74em}
 </style>
 </head>
 <body>
@@ -462,7 +463,8 @@ let typeIv=null,letterDone=false;
 const STK={hc:'<span class="nw"><img class="ins" src="images/heart.png" alt=""><img class="ins" src="images/cake.png" alt=""></span>',heart:'<img class="ins" src="images/heart.png" alt="">',cake:'<img class="ins" src="images/cake.png" alt="">'};
 const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const units=t=>t.match(/\{\{(?:heart|cake|hc)\}\}|[\s\S]/gu)||[];
-const html=u=>u.map(x=>x.startsWith("{{")?STK[x.slice(2,-2)]:esc(x)).join("");
+const unit1=x=>x.startsWith("{{")?STK[x.slice(2,-2)]:esc(x);
+const html=u=>{const nl=u.indexOf("\n");return nl<0?u.map(unit1).join(""):'<span class="l1">'+u.slice(0,nl).map(unit1).join("")+'</span>'+u.slice(nl).map(unit1).join("")};
 function type(){
   cancelAnimationFrame(typeIv);
   const u=units(fill(CONFIG.letter)),pen=document.querySelector(".cursor"),T=$("typed");
@@ -479,7 +481,7 @@ function type(){
     while(m<u.length&&at[m]<=el)m++;
     if(m>n){
       const f=document.createDocumentFragment();
-      for(;n<m;n++){const x=u[n],s=document.createElement("span");s.className="ch";
+      for(;n<m;n++){const x=u[n],s=document.createElement("span");s.className=n<u.indexOf("\n")||u.indexOf("\n")<0&&false?"ch l1":"ch";
         if(x.startsWith("{{"))s.innerHTML=STK[x.slice(2,-2)];else s.textContent=x;f.appendChild(s)}
       T.appendChild(f);
     }

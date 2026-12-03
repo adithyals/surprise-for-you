@@ -45,10 +45,10 @@ button.btn:hover{transform:scale(1.07)}
 .env-wrap{position:relative;display:inline-block;margin-bottom:12px}
 .env-wrap::before{content:"";position:absolute;left:50%;top:50%;width:230%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(244,160,180,.75),rgba(244,170,190,.35) 40%,rgba(244,180,196,0) 68%);animation:blush 3s ease-in-out infinite;pointer-events:none;z-index:0}
 @keyframes blush{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.75}}
-.env{position:relative;z-index:1;display:block;width:min(32vw,135px);height:auto;cursor:pointer;filter:drop-shadow(0 12px 18px rgba(80,40,30,.38));animation:envpop .9s cubic-bezier(.2,1.5,.4,1) both,envbeat 1.6s ease-in-out .9s infinite;-webkit-tap-highlight-color:transparent;transition:filter .3s}
+.env{position:relative;z-index:1;display:block;width:min(32vw,135px);height:auto;cursor:pointer;filter:drop-shadow(0 12px 18px rgba(80,40,30,.38));animation:envpop .9s cubic-bezier(.2,1.5,.4,1) both,envbeat 2.2s ease-in-out .9s infinite;-webkit-tap-highlight-color:transparent;transition:filter .3s}
 .env:hover{filter:drop-shadow(0 14px 22px rgba(142,34,50,.5)) brightness(1.05)}
 @keyframes envpop{0%{opacity:0;transform:scale(.2) rotate(-14deg)}60%{opacity:1;transform:scale(1.22) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes envbeat{0%,100%{transform:scale(.93)}50%{transform:scale(1.13)}}
+@keyframes envbeat{0%,100%{transform:scale(1) rotate(-2deg)}35%{transform:scale(1.1) rotate(2deg)}55%{transform:scale(1.03) rotate(0)}}
 .env.opening{animation:envopen .8s ease-in forwards}
 @keyframes envopen{0%{transform:scale(1)}18%{transform:scale(1.15) rotate(-10deg)}36%{transform:scale(1.2) rotate(10deg)}54%{transform:scale(1.3) rotate(-5deg)}100%{transform:scale(3.2) translateY(-30px);opacity:0}}
 #s1 p.sub{animation:hint 2.4s ease-in-out infinite}

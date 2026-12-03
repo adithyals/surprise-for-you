@@ -403,6 +403,11 @@ false&&setInterval(()=>{
 const song=$("song");
 if(CONFIG.song){ song.src=CONFIG.song; song.volume=.7; $("mute").style.display="block"; }
 $("mute").onclick=()=>{ if(song.paused){song.play().catch(()=>{});$("mute").classList.remove("off")} else {song.pause();$("mute").classList.add("off")} };
+/* pause music when she leaves the tab/app, resume on return (unless she muted it) */
+let resumeSong=false;
+const hideSong=()=>{ if(!song.paused){resumeSong=true;song.pause()} };
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) hideSong(); else if(resumeSong&&!$("mute").classList.contains("off")){resumeSong=false;song.play().catch(()=>{})} });
+addEventListener("pagehide",hideSong);
 
 /* confetti */
 const cv=$("confetti"),cx=cv.getContext("2d");let parts=[],running=false;

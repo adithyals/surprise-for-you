@@ -55,7 +55,7 @@ button.btn:hover{transform:scale(1.07)}
 @keyframes hint{50%{opacity:.45}}
 .mini-env{width:28px;height:auto;vertical-align:middle;margin-left:6px;position:relative;top:-1px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 
-.heyname{width:min(60vw,290px);height:auto;vertical-align:middle}.bear{height:min(21vw,92px);width:auto;vertical-align:middle;margin-left:.1em;filter:drop-shadow(0 3px 5px rgba(120,60,60,.25))}
+.heyname{width:min(36vw,150px);height:auto;vertical-align:middle}.bear{height:min(21vw,92px);width:auto;vertical-align:middle;margin-left:.1em;filter:drop-shadow(0 3px 5px rgba(120,60,60,.25))}
 .nav{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:28px}
 button.btn.ghost{background:rgba(255,252,249,.85);color:var(--accent);border:1px solid rgba(142,34,50,.3);box-shadow:0 4px 14px rgba(106,21,36,.14)}
 .h-cam{height:1.5em;width:auto;vertical-align:-.35em;margin-left:.1em;filter:drop-shadow(0 3px 5px rgba(80,50,30,.25))}.h-env{height:.95em;width:auto;vertical-align:-.14em;margin-left:.08em;filter:drop-shadow(0 3px 5px rgba(120,60,60,.28))}
@@ -324,11 +324,6 @@ body:has(#s1.active) .sp:has(use[href="#star"]){display:none}
 </section>
 
 <!-- 5. GALLERY -->
-<section id="s5">
-  <h2>Look how cute she is <img class="h-cam" src="images/camera.png" alt="" onerror="this.replaceWith('📸')"></h2>
-  <div class="gallery" id="gallery"></div>
-  <div class="nav"><button class="btn ghost" id="back5">← Back</button><button class="btn" id="next5">One last thing →</button></div>
-</section>
 
 <!-- 6. FINAL -->
 <section id="s6">
@@ -344,11 +339,11 @@ body:has(#s1.active) .sp:has(use[href="#star"]){display:none}
 /* ========= EDIT THIS PART ========= */
 const CONFIG = {
   // ----- Birthday poster page (page 2) -----
-  posterMain: "images/main.png",   // her main photo. A transparent PNG cut-out gets the white sticker outline automatically
+  posterMain: "",   // her main photo. A transparent PNG cut-out gets the white sticker outline automatically
   posterTag: "Gurl",               // text under BIRTHDAY on the poster page
   posterCutout: true,              // true = add the white sticker outline (main.png is a transparent cut-out). false = rounded photo frame
-  posterBg: ["images/bg1.jpg","images/bg2.jpg","images/bg3.jpg"],   // 3 photos shown blurred in the background
-  herName: "Rashmitha",        // her name
+  posterBg: [],   // 3 photos shown blurred in the background
+  herName: "",        // her name
   yourName: "Your Name",       // your name
   song: "fairy.mp3",                    // optional music: put an mp3 next to index.html and write its name, e.g. "song.mp3"
   letter:
@@ -374,8 +369,8 @@ Stay happy, stay blessed, and keep being YOU! {{heart}}`,
     {t:"Amazing talent", d:"You are genuinely talented, especially when it comes to dance. I don't know whether you plan to continue pursuing dance as a career or not, but whatever path you choose, I'll always be cheering for you. No matter where life takes you, I'll always be your biggest supporter. Keep believing in yourself."}
   ],
   // put photos in an "images" folder and list them here, e.g. "images/1.jpg"
-  photos: ["images/1.jpg","images/2.jpg","images/3.jpg","images/4.jpg"],
-  captions: {"images/4.jpg":"This one is my personal favourite 😊"},
+  photos: [],
+  captions: {},
   finalMessage: "Keep smiling, keep shining, and keep being YOU! 🎂"
 };
 /* ================================== */
@@ -384,9 +379,9 @@ const $ = id => document.getElementById(id);
 const fill = s => s.replaceAll("{her}",CONFIG.herName).replaceAll("{you}",CONFIG.yourName);
 const go = n => { document.querySelectorAll("section").forEach(s=>s.classList.remove("active")); $("s"+n).classList.add("active"); window.scrollTo(0,0); };
 
-$("introTitle").innerHTML = `<img class="heyname" src="images/hey_rashmitha.png" alt="Hey ${CONFIG.herName}" onerror="this.replaceWith('Hey ${CONFIG.herName}')"><img class="bear" src="images/bear_new2.png" alt="" onerror="this.remove()">`;
+$("introTitle").innerHTML = `<img class="heyname" src="images/hey.png" alt="Hey" onerror="this.replaceWith('Hey')"><img class="bear" src="images/bear_new2.png" alt="" onerror="this.remove()">`;
 $("pname").textContent = CONFIG.posterTag;
-$("finalTitle").textContent = "Happy Birthday, " + CONFIG.herName + "!";
+$("finalTitle").textContent = "Happy Birthday!";
 $("finalMsg").textContent = fill(CONFIG.finalMessage);
 
 /* floating butterflies & sparkles */
@@ -448,8 +443,7 @@ function isCutout(img){
 (function(){
   const m=new Image();m.alt="";
   m.onload=()=>{m.className=isCutout(m)?"cut":"framed";$("main").appendChild(m)};
-  m.onerror=()=>{$("main").innerHTML='<div class="ph-main">🦋<small>Add your photo as '+CONFIG.posterMain+'</small></div>'};
-  m.src=CONFIG.posterMain;
+  if(CONFIG.posterMain){m.src=CONFIG.posterMain}
 })();
 
 /* step 1 -> 2 */
@@ -503,8 +497,7 @@ function resetEnvelope(){ $("open").classList.remove("opening"); document.queryS
 $("back2").onclick=()=>{ resetEnvelope(); go(1); };
 $("back3").onclick=()=>go(2);
 $("back4").onclick=()=>go(3);
-$("back5").onclick=()=>go(4);
-$("back6").onclick=()=>go(5);
+$("back6").onclick=()=>go(4);
 
 /* reasons */
 CONFIG.reasons.forEach(r=>{
@@ -512,19 +505,8 @@ CONFIG.reasons.forEach(r=>{
   d.innerHTML=`<div class="in"><div class="f"><div><img class="fe" src="images/bunny.png" alt="" onerror="this.replaceWith('🌸')"></div></div><div class="b"><div class="bt"><div class="bh">${r.t}</div>${r.d}</div></div></div>`;
   d.onclick=()=>d.classList.toggle("flip"); $("cards").appendChild(d);
 });
-$("next4").onclick=()=>go(5);
+$("next4").onclick=()=>{go(6);burst(250)};
 
-/* gallery */
-CONFIG.photos.forEach((p,i)=>{
-  const d=document.createElement("div");d.className="ph";d.style.setProperty("--r",((i%2?1:-1)*(1+Math.random()*2))+"deg");
-  const img=new Image();img.src=p;img.alt="memory";
-  img.onerror=()=>{d.textContent="🌸";img.remove()};
-  d.appendChild(img);
-  const cap=CONFIG.captions&&CONFIG.captions[p];
-  if(cap){const w=document.createElement("div");w.className="phw";const c=document.createElement("div");c.className="cap";c.textContent=cap;w.appendChild(d);w.appendChild(c);$("gallery").appendChild(w)}
-  else $("gallery").appendChild(d);
-});
-$("next5").onclick=()=>{go(6);burst(250)};
 $("again").onclick=()=>burst(300);
 </script>
 </body>
